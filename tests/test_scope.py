@@ -75,3 +75,23 @@ def test_initial_fetch_redirect_leaving_scope_is_blocked():
 
     html, js = asyncio.run(go())
     assert html is None and js is None and not hits
+
+
+def test_redirect_via_uri_header_is_blocked():
+    async def go():
+        async def hop(request):
+            return web.Response(status=302, headers={"URI": "http://localhost:9/internal"})
+        app = web.Application()
+        app.router.add_get("/hop", hop)
+        runner = web.AppRunner(app)
+        await runner.setup()
+        site = web.TCPSite(runner, "127.0.0.1", 0)
+        await site.start()
+        port = site._server.sockets[0].getsockname()[1]
+        try:
+            async with RequestEngine(allowed_hosts={"127.0.0.1"}, rate_limit=0) as e:
+                return await e.send_request(f"http://127.0.0.1:{port}/hop", allow_redirects=True)
+        finally:
+            await runner.cleanup()
+    r = asyncio.run(go())
+    assert "out_of_scope redirect blocked" in (r["error"] or "")

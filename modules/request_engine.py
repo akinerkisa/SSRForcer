@@ -42,9 +42,11 @@ class RequestEngine:
     def _trace_configs(self):
         """Block redirects that leave the allowed scope."""
         async def on_redirect(session, ctx, params):
-            target = str(params.response.headers.get('Location', ''))
-            nxt = urljoin(str(params.url), target)
-            if not self.in_scope(nxt):
+            h = params.response.headers
+            target = str(h.get('Location') or h.get('URI') or '')
+            nxt = urljoin(str(params.url), target) if target else ''
+            # Hedef cozulemezse fail-closed
+            if not nxt or not self.in_scope(nxt):
                 raise aiohttp.ClientError(f"out_of_scope redirect blocked: {urlparse(nxt).hostname}")
         tc = aiohttp.TraceConfig()
         tc.on_request_redirect.append(on_redirect)
