@@ -95,3 +95,24 @@ def test_redirect_via_uri_header_is_blocked():
             await runner.cleanup()
     r = asyncio.run(go())
     assert "out_of_scope redirect blocked" in (r["error"] or "")
+
+
+def test_port_matching():
+    e = RequestEngine(allowed_hosts={"t.example:8080", "any.example"})
+    assert e.in_scope("http://t.example:8080/x")
+    assert not e.in_scope("http://t.example:9090/x")
+    assert not e.in_scope("http://t.example/x")  # 80 != 8080
+    assert e.in_scope("http://any.example:1234/x")  # portsuz girdi her port
+
+
+def test_scope_for_default_port_allows_scheme_upgrade_only():
+    from main import SSRForcer
+
+    s = SSRForcer(enable_oob_requests=False, allow_hosts=["extra.example:81"])
+    e = RequestEngine(allowed_hosts=s._scope_for("http://t.example/a"))
+    assert e.in_scope("https://t.example/a") and e.in_scope("http://t.example:80/a")
+    assert not e.in_scope("http://t.example:8080/a")
+    assert e.in_scope("http://extra.example:81/")
+    e2 = RequestEngine(allowed_hosts=s._scope_for("http://127.0.0.1:5000/a"))
+    assert e2.in_scope("http://127.0.0.1:5000/b")
+    assert not e2.in_scope("http://127.0.0.1:6379/") and not e2.in_scope("https://127.0.0.1/")

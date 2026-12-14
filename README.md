@@ -44,7 +44,7 @@ To get started with SSRForcer:
 - **Subcommands:** `python main.py doctor | report-summary <file> | smoke`
 
 ### Scope
-By default requests (including redirects) only go to the target URL's host. Form actions, links, or endpoints found in target content that point elsewhere are skipped with a warning. Add hosts explicitly with `--allow-host HOST` (repeatable).
+By default requests (including redirects) only go to the target URL's host and port (a default-port target also allows its http/https counterpart). Form actions, links, or endpoints found in target content that point elsewhere are skipped with a warning. Add destinations explicitly with `--allow-host HOST` (any port) or `--allow-host HOST:PORT` (repeatable).
 
 ### Out-of-band (OOB) and adaptive options
 - `--oob-domain`, `--oob-port`: callback domain and local HTTP callback port (default 8080).

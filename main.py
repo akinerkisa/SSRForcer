@@ -230,8 +230,14 @@ class SSRForcer:
     
     def _scope_for(self, url: str) -> set:
         """Scan scope: the target's own host plus any --allow-host entries."""
-        host = (urlparse(url).hostname or "").lower()
-        return {host, *self.allow_hosts} - {""}
+        parsed = urlparse(url)
+        host = (parsed.hostname or "").lower()
+        if not host:
+            return set(self.allow_hosts)
+        port = parsed.port or (443 if parsed.scheme == "https" else 80)
+        # Varsayilan portta http<->https yukseltmesine izin ver; ozel portta yalniz o port.
+        ports = {80, 443} if port in (80, 443) else {port}
+        return {f"{host}:{p}" for p in ports} | set(self.allow_hosts)
 
     async def fetch_url_content(self, url: str) -> tuple:
         """

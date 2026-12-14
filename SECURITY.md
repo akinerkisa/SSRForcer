@@ -22,8 +22,8 @@ against local labs when possible.
 
 ## Scope enforcement
 
-Requests, including redirects, are restricted to the target URL's host plus
-any `--allow-host` entries. Out-of-scope URLs found in target content (form
+Requests, including redirects, are restricted to the target URL's host and port
+(default ports allow http/https) plus any `--allow-host` entries (`host` or `host:port`). Out-of-scope URLs found in target content (form
 actions, links, JS/OpenAPI endpoints) are skipped. The initial page fetch
 follows redirects only within scope. `--dry-run` and `--safe-mode` are on the
 roadmap.

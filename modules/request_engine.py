@@ -19,7 +19,17 @@ class RequestEngine:
     
     def __init__(self, max_concurrent: int = None, timeout: int = None, rate_limit: float = None, scan_context=None, oob_monitor=None, allowed_hosts: Optional[Iterable[str]] = None):
         # allowed_hosts=None -> kapsam kisiti yok (kutuphane kullanimi); main.py her zaman verir.
-        self.allowed_hosts = {h.lower() for h in allowed_hosts} if allowed_hosts is not None else None
+        # Girdiler: "host" (her port) veya "host:port". Bos kume -> hicbir sey kapsamda degil.
+        self.allowed_hosts = None
+        self.allowed_origins = set()
+        if allowed_hosts is not None:
+            self.allowed_hosts = set()
+            for entry in allowed_hosts:
+                host, _, port = str(entry).lower().rpartition(":")
+                if host and port.isdigit():
+                    self.allowed_origins.add((host, int(port)))
+                else:
+                    self.allowed_hosts.add(str(entry).lower())
         self.max_concurrent = max_concurrent or Config.MAX_CONCURRENT_REQUESTS
         self.timeout = timeout or Config.REQUEST_TIMEOUT
         self.rate_limit = rate_limit or Config.RATE_LIMIT_DELAY
@@ -36,8 +46,15 @@ class RequestEngine:
         """True when url's host is in the allowed scope (or no scope is set)."""
         if self.allowed_hosts is None:
             return True
-        host = (urlparse(str(url)).hostname or "").lower()
-        return host in self.allowed_hosts
+        parsed = urlparse(str(url))
+        host = (parsed.hostname or "").lower()
+        if host in self.allowed_hosts:
+            return True
+        try:
+            port = parsed.port or (443 if parsed.scheme == "https" else 80)
+        except ValueError:
+            return False
+        return (host, port) in self.allowed_origins
 
     def _trace_configs(self):
         """Block redirects that leave the allowed scope."""
