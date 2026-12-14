@@ -74,10 +74,13 @@ class InteractshClient:
 
         if not resolved:
             # Calisma dizini aranmaz (binary planting); yalniz --interactsh-path veya PATH.
-            for name in candidate_names:
-                which_path = shutil.which(name)
-                if which_path:
-                    add_if_exists(Path(which_path))
+            # Windows'ta shutil.which cwd'yi de arar; PATH dizinlerini kendimiz tariyoruz.
+            cwd = os.path.normcase(os.path.abspath(os.getcwd()))
+            for d in os.environ.get("PATH", "").split(os.pathsep):
+                if not d or not os.path.isabs(d) or os.path.normcase(os.path.abspath(d)) == cwd:
+                    continue
+                for name in candidate_names:
+                    add_if_exists(Path(d) / name)
 
         return resolved
     

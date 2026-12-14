@@ -41,3 +41,37 @@ def test_redirect_leaving_scope_is_blocked():
             await runner.cleanup()
     r = asyncio.run(go())
     assert "out_of_scope redirect blocked" in (r["error"] or "")
+
+
+def test_initial_fetch_redirect_leaving_scope_is_blocked():
+    from main import SSRForcer
+
+    hits = []
+
+    async def go():
+        async def secret(request):
+            hits.append(1)
+            return web.Response(text="internal")
+
+        async def hop(request):
+            raise web.HTTPFound(f"http://localhost:{port_b}/secret")
+
+        a, b = web.Application(), web.Application()
+        a.router.add_get("/hop", hop)
+        b.router.add_get("/secret", secret)
+        ra, rb = web.AppRunner(a), web.AppRunner(b)
+        await ra.setup()
+        await rb.setup()
+        sa, sb = web.TCPSite(ra, "127.0.0.1", 0), web.TCPSite(rb, "127.0.0.1", 0)
+        await sa.start()
+        await sb.start()
+        port_a = sa._server.sockets[0].getsockname()[1]
+        port_b = sb._server.sockets[0].getsockname()[1]
+        try:
+            return await SSRForcer(enable_oob_requests=False).fetch_url_content(f"http://127.0.0.1:{port_a}/hop")
+        finally:
+            await ra.cleanup()
+            await rb.cleanup()
+
+    html, js = asyncio.run(go())
+    assert html is None and js is None and not hits

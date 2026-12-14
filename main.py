@@ -250,7 +250,8 @@ class SSRForcer:
         for attempt in range(2):
             try:
                 timeout = aiohttp.ClientTimeout(total=8)
-                async with aiohttp.ClientSession(timeout=timeout) as session:
+                scope_guard = RequestEngine(allowed_hosts=self._scope_for(url))
+                async with aiohttp.ClientSession(timeout=timeout, trace_configs=scope_guard._trace_configs()) as session:
                     async with session.get(
                         url,
                         headers={

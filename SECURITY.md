@@ -25,7 +25,7 @@ against local labs when possible.
 Requests, including redirects, are restricted to the target URL's host plus
 any `--allow-host` entries. Out-of-scope URLs found in target content (form
 actions, links, JS/OpenAPI endpoints) are skipped. The initial page fetch
-(`fetch_url_content`) is not yet scope-checked on redirects, and `--dry-run`
-and `--safe-mode` are on the roadmap.
+follows redirects only within scope. `--dry-run` and `--safe-mode` are on the
+roadmap.
 
 The Interactsh client is resolved only from `--interactsh-path` or `PATH`.
