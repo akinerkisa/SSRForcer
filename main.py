@@ -912,8 +912,8 @@ Examples:
         action='append',
         default=[],
         metavar='HOST',
-        help='Additional host allowed as a request destination (repeatable). '
-             'By default only the target URL host is in scope.'
+        help='Additional allowed request destination, HOST (any port) or HOST:PORT (repeatable). '
+             'By default only the target URL host and port are in scope.'
     )
 
     parser.add_argument(
