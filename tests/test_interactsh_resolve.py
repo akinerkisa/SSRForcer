@@ -16,4 +16,4 @@ def test_cwd_binary_is_not_picked_up(tmp_path, monkeypatch):
 def test_explicit_path_is_used(tmp_path):
     exe = tmp_path / "interactsh-client"
     exe.write_text("x")
-    assert InteractshClient()._resolve_candidates(str(exe)) == [str(exe.absolute())]
+    assert InteractshClient(str(exe)).candidate_paths == [str(exe.absolute())]
