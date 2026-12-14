@@ -1,0 +1,24 @@
+{
+  "steps": [
+    {
+      "name": "load_login_page",
+      "method": "GET",
+      "url": "http://127.0.0.1:5000/lp/csrf-login",
+      "extract": {
+        "csrf_token": {
+          "regex": "name=[\"']csrf_token[\"']\\s+value=[\"']([^\"']+)[\"']"
+        }
+      }
+    },
+    {
+      "name": "submit_login_with_ssrf_payload",
+      "method": "POST",
+      "url": "http://127.0.0.1:5000/lp/csrf-login",
+      "data": {
+        "username": "admin",
+        "password": "admin",
+        "csrf_token": "{{csrf_token}}"
+      }
+    }
+  ]
+}

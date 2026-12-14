@@ -1,0 +1,37 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install dependencies
+        run: pip install -r requirements.txt pytest
+      - name: Validate README CLI coverage
+        run: python scripts/validate_cli_docs.py
+      - name: Packaging sanity check
+        run: python -m compileall main.py modules scripts tests utils
+      - name: Run tests (strict)
+        run: pytest -q
+      - name: Smoke summary compare sanity
+        run: python scripts/compare_smoke_summaries.py tests/fixtures/smoke_summary_min.json tests/fixtures/smoke_summary_min.json --strict
+      - name: Run local suite
+        run: python main.py --suite --suite-output suite_report.json
+      - name: Compile sanity check
+        run: python -m py_compile main.py
+      - name: Upload suite report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: suite-report-py${{ matrix.python-version }}
+          path: suite_report.json

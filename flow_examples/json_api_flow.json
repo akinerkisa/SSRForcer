@@ -1,0 +1,20 @@
+{
+  "steps": [
+    {
+      "name": "warmup_get_json_template",
+      "method": "GET",
+      "url": "http://127.0.0.1:5000/ssrf/json_template"
+    },
+    {
+      "name": "post_json_payload",
+      "method": "POST",
+      "url": "http://127.0.0.1:5000/ssrf/json_template",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "json": {
+        "outer.url": "http://example.com"
+      }
+    }
+  ]
+}

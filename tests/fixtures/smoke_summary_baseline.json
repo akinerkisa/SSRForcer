@@ -1,0 +1,70 @@
+{
+  "cases": [
+    {
+      "name": "oob",
+      "total_findings": 1,
+      "confirmed_ssrf": 1,
+      "capabilities": ["external_callback"]
+    },
+    {
+      "name": "oob_async",
+      "total_findings": 1,
+      "confirmed_ssrf": 1,
+      "capabilities": ["external_callback"]
+    },
+    {
+      "name": "internal",
+      "total_findings": 1,
+      "confirmed_ssrf": 0,
+      "capabilities": ["cloud_metadata", "internal_network", "protocol_smuggling"]
+    },
+    {
+      "name": "cloud",
+      "total_findings": 1,
+      "confirmed_ssrf": 0,
+      "capabilities": ["cloud_metadata", "internal_network"]
+    },
+    {
+      "name": "whitelist_bypass_matrix",
+      "total_findings": 1,
+      "confirmed_ssrf": 0,
+      "capabilities": ["internal_network"]
+    },
+    {
+      "name": "bypass_matrix",
+      "total_findings": 1,
+      "confirmed_ssrf": 0,
+      "capabilities": ["internal_network", "protocol_smuggling"]
+    },
+    {
+      "name": "error_internal",
+      "total_findings": 1,
+      "confirmed_ssrf": 0,
+      "capabilities": ["cloud_metadata", "internal_network", "protocol_smuggling"]
+    },
+    {
+      "name": "header_internal",
+      "total_findings": 4,
+      "confirmed_ssrf": 0,
+      "capabilities": ["internal_network", "protocol_smuggling"]
+    },
+    {
+      "name": "whitelist_safe",
+      "total_findings": 0,
+      "confirmed_ssrf": 0,
+      "capabilities": []
+    },
+    {
+      "name": "error_safe",
+      "total_findings": 0,
+      "confirmed_ssrf": 0,
+      "capabilities": []
+    },
+    {
+      "name": "safe_no_evidence",
+      "total_findings": 0,
+      "confirmed_ssrf": 0,
+      "capabilities": []
+    }
+  ]
+}

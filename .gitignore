@@ -1,0 +1,31 @@
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+.venv
+*.log
+.DS_Store
+.env
+results/
+outputs/
+*_output.json
+*_check.json
+*.db
+*.sqlite
+
+# lab flag / secrets
+renikApp/secret/
+renikApp/*.log
+renikApp/
+
+# scan output + caches
+output/
+.pytest_cache/
+.tmp_pytest/
+
+# local agent/vault notes
+AGENTS.md

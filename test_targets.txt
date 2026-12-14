@@ -1,0 +1,18 @@
+# SSRF Test Targets
+# This file contains example URLs for SSRF testing.
+
+# Test 1: URL via a query parameter
+https://httpbin.org/get?url=http://example.com
+
+# Test 2: Different parameter names
+https://httpbin.org/get?redirect=http://127.0.0.1
+https://httpbin.org/get?callback=http://localhost
+https://httpbin.org/get?endpoint=http://127.0.0.1:80
+
+# Test 3: PortSwigger Web Security Academy (if reachable)
+# https://0a48004104f6cab984aba52c008e0026.web-security-academy.net/product?productId=2
+
+# Test 4: JSON API endpoint (POST)
+# https://httpbin.org/post
+
+# Note: Only test systems where you have explicit authorization.

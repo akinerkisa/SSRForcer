@@ -1,0 +1,15 @@
+# Example URL list
+# Put one URL per line.
+# Lines starting with `#` are treated as comments.
+
+# Example 1: URL with a query parameter
+https://example.com/api/endpoint?url=https://google.com
+
+# Example 2: Image loader endpoint
+https://example.com/image?source=http://example.com/image.jpg
+
+# Example 3: Redirect endpoint
+https://example.com/redirect?dest=/dashboard
+
+# Example 4: Callback endpoint
+https://example.com/webhook?callback=https://my-server.com/callback

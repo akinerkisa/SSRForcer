@@ -1,0 +1,28 @@
+name: smoke-e2e
+
+# Full renikApp smoke matrix (long-running). Default branch CI stays lightweight.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 6 * * 1"
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Check out local lab (renikApp)
+        uses: actions/checkout@v4
+        with:
+          repository: akinerkisa/renikApp
+          path: renikApp
+      - name: Install dependencies
+        run: pip install -r requirements.txt -r renikApp/requirements.txt
+      - name: Run smoke validation
+        run: python scripts/smoke_validation.py
+      - name: Compare smoke summary against baseline (strict)
+        run: python scripts/compare_smoke_summaries.py tests/fixtures/smoke_summary_baseline.json outputs/smoke_summary.json --strict --brief

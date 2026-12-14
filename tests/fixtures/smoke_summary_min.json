@@ -1,0 +1,19 @@
+{
+  "cases": [
+    {
+      "name": "oob",
+      "url": "http://127.0.0.1:5001/ssrf/query/oob?url=test",
+      "elapsed_ms": 1000,
+      "total_findings": 1,
+      "confirmed_ssrf": 1,
+      "potential_ssrf": 0,
+      "request_count": 10,
+      "attempt_count": 10,
+      "payload_count": 5,
+      "oob_wait_ms": 100,
+      "capabilities": ["external_callback"],
+      "budget_utilization": {},
+      "report_file": ""
+    }
+  ]
+}
